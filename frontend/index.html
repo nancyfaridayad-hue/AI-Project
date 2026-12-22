@@ -1,359 +1,770 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IntelliIntent · Banking77</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IntelliIntent | AI Banking Classifier</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #080a14;
+    --panel: #101426;
+    --border: #242b45;
+    --purple: #9672ff;
+    --text: #f4f3ff;
+    --muted: #858ba8;
+    --green: #83e8bd;
+}
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    background: #f5f4fa;
-    color: #20213b;
-    font: 16px/1.6 'Inter', system-ui, sans-serif;
+    background:
+        radial-gradient(ellipse at 75% 0%, #34216b38, transparent 40%),
+        radial-gradient(ellipse at 0% 100%, #153e6340, transparent 35%),
+        var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
 }
 
-main {
-    max-width: 1050px;
-    margin: auto;
-    padding: 0 28px;
+button, select, textarea {
+    font: inherit;
 }
 
-header, footer, .line {
+.layout {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: #0c1020;
+    border-right: 1px solid var(--border);
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 12px;
-    flex-wrap: wrap;
+    margin-bottom: 55px;
 }
 
-header {
-    padding: 25px 0;
-    border-bottom: 1px solid #e5e2ef;
-}
-
-b {
-    letter-spacing: -1px;
-    font-size: 23px;
-    font-weight: 750;
-    color: #29264b;
-}
-
-b:before {
-    content: "";
-    display: inline-block;
-    width: 15px;
-    height: 21px;
-    margin-right: 10px;
-    background: repeating-linear-gradient(
-        90deg,
-        #7956d8 0 3px,
-        transparent 3px 5px
-    );
-    transform: skew(-15deg);
-}
-
-a {
-    color: #7553c9;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-a:hover {
-    color: #49309b;
-}
-
-h1 {
-    font-size: clamp(36px, 5vw, 58px);
-    letter-spacing: -2.5px;
-    line-height: 1.1;
-    margin: 55px 0 14px;
-    color: #252344;
-}
-
-p {
-    margin: 0;
-    color: #77758d;
-}
-
-section {
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #9875ff, #4f8cff);
     display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    margin: 35px 0 22px;
-    background: white;
-    border-radius: 24px;
-    box-shadow: 0 12px 45px #35245d0d;
-    overflow: hidden;
-    border: 1px solid #ece9f4;
+    place-items: center;
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 0 25px #8264ff55;
 }
 
-article, aside {
-    padding: clamp(24px, 3vw, 38px);
-}
-
-label, strong {
-    font-size: 14px;
+.brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 21px;
     font-weight: 700;
-    color: #393653;
 }
 
-select, button, textarea {
-    font: inherit;
-    color: #292744;
-    background: #faf9fd;
-    border: 1px solid #e4e0ef;
-    border-radius: 12px;
-    padding: 11px 14px;
-    transition: all .2s ease;
+.brand-name span {
+    color: var(--purple);
 }
 
-select, button {
-    cursor: pointer;
+.nav-title {
+    font-size: 10px;
+    color: #6f7694;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    border-radius: 11px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.nav-item.active {
+    background: #7959e52a;
+    color: #c2adff;
+    border: 1px solid #7959e533;
+}
+
+.nav-icon {
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.info-card {
+    padding: 17px;
+    background: #151a2c;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.info-card small,
+.info-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.info-card h3 {
     font-size: 14px;
+    margin: 9px 0 5px;
 }
 
-select:hover, textarea:hover {
-    border-color: #b7a4e9;
-}
-
-button {
-    background: #f4f0fc;
-    color: #6748b7;
-    font-weight: 650;
-}
-
-button:hover {
-    background: #e8defb;
-    border-color: #b9a4ed;
-    transform: translateY(-2px);
-}
-
-textarea {
-    display: block;
-    resize: vertical;
-    width: 100%;
-    font-size: 18px;
-    margin: 10px 0;
-    min-height: 160px;
-    background: #faf9fd;
+.info-card p {
     line-height: 1.6;
 }
 
-textarea::placeholder {
-    color: #aaa6bb;
+/* MAIN */
+
+.main-content {
+    padding: 30px 5%;
+    max-width: 1500px;
+    width: 100%;
+    margin: auto;
 }
 
-textarea:focus, select:focus, button:focus-visible {
-    outline: 3px solid #c8b7f4;
-    border-color: #8868d8;
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
 }
 
-small, footer {
-    color: #89869d;
-    font-size: 13px;
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
 }
 
-.line + label {
+.breadcrumb span {
+    color: var(--purple);
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.api-link {
+    text-decoration: none;
+    color: #c6b6ff;
+    border: 1px solid #7959e54d;
+    background: #7959e51c;
+    padding: 9px 15px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.online-badge {
+    font-size: 11px;
+    color: var(--green);
+    background: #83e8bd12;
+    border: 1px solid #83e8bd35;
+    padding: 8px 12px;
+    border-radius: 30px;
+}
+
+.online-badge::before {
+    content: "";
+    display: inline-block;
+    height: 7px;
+    width: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+/* HERO */
+
+.hero {
+    margin: 48px 0 35px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    padding: 7px 13px;
+    border-radius: 30px;
+    color: #c2aeff;
+    background: #7959e51c;
+    border: 1px solid #7959e540;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.13;
+    letter-spacing: -2px;
+    max-width: 700px;
+}
+
+.hero h1 span {
+    background: linear-gradient(100deg, #a78bff, #5bc5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 15px;
+    max-width: 580px;
+    line-height: 1.8;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, #141a30, #101426);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    transition: .25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #7959e580;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 13px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.stat-icon {
+    font-size: 19px;
+}
+
+.stat-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.stat-desc {
+    color: #727994;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+/* WORKSPACE */
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.card {
+    background: linear-gradient(145deg, #13182b, #101426);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.heading-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: #9672ff20;
+    border: 1px solid #9672ff40;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.card-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+}
+
+.card-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.field-label {
     display: block;
-    margin-top: 25px;
+    color: #c5c9df;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+select {
+    width: 100%;
+    padding: 13px 15px;
+    background: #0b1020;
+    color: #e4e4f3;
+    border: 1px solid #303653;
+    border-radius: 10px;
+    outline: none;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+select:focus,
+textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px #9672ff20;
+}
+
+textarea {
+    width: 100%;
+    min-height: 175px;
+    resize: vertical;
+    padding: 17px;
+    color: white;
+    background: #0b1020;
+    border: 1px solid #303653;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.7;
+    outline: none;
+}
+
+textarea::placeholder {
+    color: #616983;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+    color: #737b98;
+    font-size: 10px;
+}
+
+.examples-title {
+    font-size: 11px;
+    color: #a0a6bf;
+    margin: 22px 0 12px;
 }
 
 .examples {
     display: flex;
-    gap: 9px;
     flex-wrap: wrap;
-    margin-top: 17px;
+    gap: 9px;
 }
 
-aside {
-    background: linear-gradient(
-        145deg,
-        #29264f,
-        #51418b 65%,
-        #7057b5
-    );
+.examples button {
+    border: 1px solid #343b5a;
+    background: #191f36;
+    color: #b9b4d7;
+    padding: 9px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.examples button:hover {
+    border-color: var(--purple);
     color: white;
-    border-radius: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 32px;
+    background: #7959e52b;
 }
 
-aside small {
-    color: #d4ccef;
+/* PREDICTION */
+
+.result-card {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 100% 0%, #7654c83b, transparent 48%),
+        linear-gradient(145deg, #171b37, #111629);
+    border: 1px solid #4b3c7c;
 }
 
-aside strong {
-    color: #f4efff;
+.result-card .card-heading {
+    position: relative;
+    z-index: 1;
 }
 
-h2 {
-    font-size: clamp(25px, 3vw, 36px);
-    line-height: 1.2;
+.result-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 11px;
+    background: #83e8bd13;
+    border: 1px solid #83e8bd30;
+    color: var(--green);
+    font-size: 10px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+}
+
+.result-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.result-label {
+    color: #9ca3c1;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+#label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.25;
     letter-spacing: -1px;
     overflow-wrap: anywhere;
-    margin: 16px 0;
-    color: #ffffff;
+    margin: 14px 0 30px;
+    min-height: 45px;
+    background: linear-gradient(90deg, #ffffff, #b9a5ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-#status:before {
-    content: "";
-    display: inline-block;
-    width: 9px;
+.confidence-section {
+    border-top: 1px solid #ffffff15;
+    padding-top: 25px;
+}
+
+.confidence-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.confidence-header span:first-child {
+    font-size: 12px;
+    color: #b2b6d0;
+}
+
+#score {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #bba5ff;
+}
+
+.track {
+    width: 100%;
     height: 9px;
-    background: #b8f28b;
-    border-radius: 50%;
-    margin-right: 9px;
-    box-shadow: 0 0 10px #b8f28b80;
-}
-
-#track {
-    height: 10px;
-    background: #ffffff30;
+    background: #ffffff15;
     border-radius: 20px;
-    margin: 14px 0;
     overflow: hidden;
+    margin-bottom: 15px;
 }
 
 #bar {
     height: 100%;
     width: 0;
-    background: linear-gradient(
-        90deg,
-        #b9f18e,
-        #d9f7b8
-    );
     border-radius: 20px;
-    transition: width .3s ease;
+    background: linear-gradient(90deg, #7658ef, #58c7ff);
+    transition: width .5s ease;
 }
 
-output {
-    font-size: 27px;
-    font-weight: 750;
-    font-variant-numeric: tabular-nums;
-    color: #c7f69f;
+.result-note {
+    font-size: 11px;
+    color: #8d94b2;
+    line-height: 1.6;
 }
 
-footer {
-    padding: 10px 0 25px;
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    color: #737b98;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .layout {
+        grid-template-columns: 190px 1fr;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media(max-width:700px) {
-    section {
+    .layout {
         grid-template-columns: 1fr;
     }
 
-    h1 {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 20px 17px;
+    }
+
+    .hero {
         margin-top: 35px;
     }
 
-    footer {
-        padding-bottom: 22px;
+    .hero h1 {
+        font-size: 37px;
     }
 
-    .examples button {
-        flex: 1;
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .footer {
+        flex-direction: column;
     }
 }
 </style>
+</head>
 
-<main>
+<body>
+<div class="layout">
 
-<header>
-    <b>IntelliIntent</b>
-    <a href="/docs">API docs ↗️</a>
-</header>
-
-<h1>What does the customer need?</h1>
-
-<p>
-    Type an English banking question to see its predicted intent as you write.
-</p>
-
-<section>
-
-<article>
-
-<div class="line">
-    <label for="model">Classifier</label>
-    <select id="model" disabled>
-        <option>Connecting…</option>
-    </select>
-</div>
-
-<label for="query">Customer message</label>
-
-<textarea
-    id="query"
-    maxlength="1000"
-    placeholder="How can I activate my new card?"
-    spellcheck="false"
-></textarea>
-
-<div class="line">
-    <small>Try an example</small>
-    <small id="count">0 / 1000</small>
-</div>
-
-<div class="examples">
-    <button data-text="I lost my card on the train.">
-        Lost card
-    </button>
-
-    <button data-text="How can I change my PIN?">
-        Change PIN
-    </button>
-
-    <button data-text="Why was I charged twice for one purchase?">
-        Double charge
-    </button>
-</div>
-
-</article>
-
-<aside aria-live="polite">
-
-    <small id="status">Connecting…</small>
-
-    <div>
-        <small>Predicted intent</small>
-        <h2 id="label">Waiting for a message</h2>
-    </div>
-
-    <div>
-        <div class="line">
-            <strong>Confidence</strong>
-            <output id="score">—</output>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">I</div>
+            <div class="brand-name">Intelli<span>Intent</span></div>
         </div>
 
-        <div id="track">
-            <div id="bar"></div>
+        <div class="nav-title">WORKSPACE</div>
+        <div class="nav-item active">◈ &nbsp; Intent Classifier</div>
+        <div class="nav-item">⌘ &nbsp; Model Evaluation</div>
+        <div class="nav-item">▤ &nbsp; Banking77 Dataset</div>
+        <div class="nav-item">◉ &nbsp; Documentation</div>
+
+        <div class="sidebar-bottom">
+            <div class="nav-title">ABOUT PROJECT</div>
+            <div class="info-card">
+                <small>AI / NLP PROJECT</small>
+                <h3>Banking77</h3>
+                <p>An intelligent banking intent classification system powered by transformer models.</p>
+            </div>
         </div>
+    </aside>
 
-        <small id="note">
-            77 possible banking intents
-        </small>
-    </div>
+    <main class="main-content">
 
-</aside>
+        <header class="topbar">
+            <div class="breadcrumb">
+                Workspace / <span>Intent Classification</span>
+            </div>
 
-</section>
+            <div class="top-actions">
+                <span class="online-badge">System Ready</span>
+                <a class="api-link" href="/docs">API Documentation ↗</a>
+            </div>
+        </header>
 
-<footer>
-    <span>Banking77 · Local inference</span>
-    <span>Use sample questions. Keep personal and card details private.</span>
-</footer>
+        <section class="hero">
+            <div class="eyebrow">✦ INTELLIGENT TEXT ANALYSIS</div>
+            <h1>Understand every <span>customer intention.</span></h1>
+            <p>
+                Transform banking questions into meaningful intents.
+                Enter a customer message and let our AI models
+                understand what the customer really needs.
+            </p>
+        </section>
 
-</main>
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">INTENT CATEGORIES</span>
+                    <span class="stat-icon">◈</span>
+                </div>
+                <div class="stat-number">77</div>
+                <div class="stat-desc">Banking intent classes</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">AI ARCHITECTURES</span>
+                    <span class="stat-icon">✧</span>
+                </div>
+                <div class="stat-number">6</div>
+                <div class="stat-desc">Transformer models compared</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">DATASET</span>
+                    <span class="stat-icon">▤</span>
+                </div>
+                <div class="stat-number">Banking77</div>
+                <div class="stat-desc">English banking questions</div>
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <div class="card">
+                <div class="card-heading">
+                    <div class="heading-icon">✎</div>
+                    <div>
+                        <h2>Analyze Message</h2>
+                        <p>Enter a customer banking question</p>
+                    </div>
+                </div>
+
+                <label class="field-label" for="model">
+                    SELECT CLASSIFICATION MODEL
+                </label>
+
+                <select id="model" disabled>
+                    <option>Connecting…</option>
+                </select>
+
+                <label class="field-label" for="query">
+                    CUSTOMER MESSAGE
+                </label>
+
+                <textarea
+                    id="query"
+                    maxlength="1000"
+                    placeholder="Example: How can I activate my new card?"
+                    spellcheck="false"
+                ></textarea>
+
+                <div class="input-footer">
+                    <span>English language · Max 1000 characters</span>
+                    <span id="count">0 / 1000</span>
+                </div>
+
+                <div class="examples-title">TRY A SAMPLE QUESTION</div>
+
+                <div class="examples">
+                    <button data-text="I lost my card on the train.">
+                        ↗ Lost card
+                    </button>
+
+                    <button data-text="How can I change my PIN?">
+                        ↗ Change PIN
+                    </button>
+
+                    <button data-text="Why was I charged twice for one purchase?">
+                        ↗ Double charge
+                    </button>
+                </div>
+            </div>
+
+            <div class="card result-card">
+                <div class="card-heading">
+                    <div class="heading-icon">✧</div>
+                    <div>
+                        <h2>AI Prediction</h2>
+                        <p>Real-time classification results</p>
+                    </div>
+                </div>
+
+                <div class="result-status" id="status">
+                    Connecting…
+                </div>
+
+                <div class="result-label">PREDICTED INTENT</div>
+
+                <h2 id="label">Waiting for a message</h2>
+
+                <div class="confidence-section">
+                    <div class="confidence-header">
+                        <span>Model Confidence</span>
+                        <output id="score">—</output>
+                    </div>
+
+                    <div class="track">
+                        <div id="bar"></div>
+                    </div>
+
+                    <div class="result-note" id="note">
+                        77 possible banking intents
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <span>© IntelliIntent · Banking77 Classification System</span>
+            <span>Powered by Natural Language Processing</span>
+        </footer>
+
+    </main>
+</div>
 
 <script>
-const el = id => document.getElementById(id),
-      field = el('query'),
-      chooser = el('model');
+const el = id => document.getElementById(id);
+const field = el('query');
+const chooser = el('model');
 
 const names = {
     distilbert: 'DistilBERT',
@@ -370,12 +781,7 @@ const names = {
 
 let timer, controller, version = 0;
 
-function show(
-    state,
-    label,
-    percent,
-    note = '77 possible banking intents'
-) {
+function show(state, label, percent, note = '77 possible banking intents') {
     el('status').textContent = state;
     el('label').textContent = label;
 
@@ -387,26 +793,25 @@ function show(
 }
 
 function update() {
-    const id = ++version,
-          text = field.value.trim(),
-          model = chooser.value;
+    const id = ++version;
+    const text = field.value.trim();
+    const model = chooser.value;
 
     clearTimeout(timer);
     controller?.abort();
 
-    el('count').textContent =
-        field.value.length + ' / 1000';
+    el('count').textContent = field.value.length + ' / 1000';
 
     if (chooser.disabled) return;
 
-    if (!text)
+    if (!text) {
         return show('Ready', 'Waiting for a message');
+    }
 
     show('Classifying…', 'Reading message…');
 
     timer = setTimeout(async () => {
         controller = new AbortController();
-
         const start = performance.now();
 
         try {
@@ -415,7 +820,7 @@ function update() {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ text, model }),
+                body: JSON.stringify({text, model}),
                 signal: controller.signal
             });
 
@@ -423,12 +828,13 @@ function update() {
 
             if (id !== version) return;
 
-            if (!response.ok)
+            if (!response.ok) {
                 throw Error(
                     typeof data.detail === 'string'
                         ? data.detail
                         : 'Check your message'
                 );
+            }
 
             const intent = data.label.replaceAll('_', ' ');
 
@@ -442,21 +848,21 @@ function update() {
             );
 
         } catch (error) {
-            if (id === version)
+            if (id === version) {
                 show(
                     'Prediction failed',
                     error.message,
                     null,
                     'Check the server and try again.'
                 );
+            }
         }
-
     }, 250);
 }
 
 field.oninput = chooser.onchange = update;
 
-document.querySelectorAll('button').forEach(button => {
+document.querySelectorAll('.examples button').forEach(button => {
     button.onclick = () => {
         field.value = button.dataset.text;
         field.focus();
@@ -475,7 +881,6 @@ fetch('/health')
 
         chooser.value = data.default;
         chooser.disabled = false;
-
         update();
     })
     .catch(() => {
@@ -488,4 +893,5 @@ fetch('/health')
     });
 </script>
 
+</body>
 </html>
