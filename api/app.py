@@ -1,5 +1,5 @@
 """Local Banking77 inference. Only load trusted artifacts produced by the notebooks."""
-import csv
+import csv m
 import io
 import os
 from contextlib import asynccontextmanager
