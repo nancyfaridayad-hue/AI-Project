@@ -54,9 +54,9 @@ The [LIME examples](results/local/lime.png) show what influenced DistilBERT. In 
 
 | Team Member | Student ID | Contribution |
 |---|---|---|
-| Mariam Ahmed Abdelfattah Mohammed (Ù…Ø±ÙŠÙ… Ø£Ø­Ù…Ø¯ Ø¹Ø¨Ø¯Ø§Ù„ÙØªØ§Ø­) | 931260114 | DistilBERT implementation, quantization, LIME explainability, and frontend development |
-| Nancy Farid Ayad (Ù†Ø§Ù†Ø³ÙŠ ÙØ±ÙŠØ¯ Ø¹ÙŠØ§Ø¯) | 931240388 | BERT implementation, data exploration, and baseline implementation |
-| Nour Mohamed Abdelkrim Asaad (Ù†ÙˆØ± Ù…Ø­Ù…Ø¯ Ø¹Ø¨Ø¯Ø§Ù„ÙƒØ±ÙŠÙ… Ø£Ø³Ø¹Ø¯) | 931240392 | RoBERTa implementation and RoBERTa quantization |
-| Halla Ehab Sameih (Ù‡Ù„Ø§ Ø¥ÙŠÙ‡Ø§Ø¨ Ø³Ù…ÙŠØ­) | 931240397 | ALBERT implementation, baseline quantization, and FastAPI backend |
-| Mariam Mohamed Hassanien (Ù…Ø±ÙŠÙ… Ù…Ø­Ù…Ø¯ Ø­Ø³Ù†ÙŠÙ†) | 931240351 | ELECTRA implementation, model comparison, and documentation/README |
-| Sama Khaled Mahmoud Fawzy (Ø³Ù…Ø§ Ø®Ø§Ù„Ø¯ Ù…Ø­Ù…ÙˆØ¯ ÙÙˆØ²ÙŠ) | 931240160 | DeBERTa implementation |
+| Mariam Ahmed Abdelfattah Mohammed  | 931260114 | DistilBERT implementation, quantization, LIME explainability, and frontend development |
+| Nancy Farid Ayad  | 931240388 | BERT implementation, data exploration, and baseline implementation |
+| Nour Mohamed Abdelkrim Asaad  | 931240392 | RoBERTa implementation and RoBERTa quantization |
+| Halla Ehab Sameih  | 931240397 | ALBERT implementation, baseline quantization, and FastAPI backend |
+| Mariam Mohamed Hassanien  | 931240351 | ELECTRA implementation, model comparison, and documentation/README |
+| Sama Khaled Mahmoud Fawzy  | 931240160 | DeBERTa implementation |
