@@ -1,9 +1,11 @@
-# Banking77
+Banking77 Dataset
 
-[PolyAI Banking77](https://huggingface.co/datasets/PolyAI/banking77) contains 13,083 English bank support requests across 77 intents. Credit goes to Casanueva et al., [Efficient Intent Detection with Dual Sentence Encoders](https://aclanthology.org/2020.nlp4convai-1/), 2020. The source dataset is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The PolyAI Banking77 dataset consists of 13,083 English-language banking customer support queries covering 77 distinct intents. The dataset was introduced by Casanueva et al. in their 2020 paper, Efficient Intent Detection with Dual Sentence Encoders. It is distributed under the CC BY 4.0 license.
 
-The two unchanged Parquet files are named train.parquet and test.parquet here. Their schema metadata contains the authoritative integer-to-intent order. Each notebook reserves a stratified 10% of the official 10,003 training rows for validation with random state 42. This gives 9,002 fit rows and 1,001 validation rows. The official 3,080 test rows contain 40 examples per class.
+The original Parquet files, train.parquet and test.parquet, remain unchanged. Their schema metadata provides the authoritative mapping between integer labels and intent names.
 
-Preprocessing collapses whitespace without removing stopwords. The baseline learns its 20,000 unigram and bigram features from training data only. Each transformer uses its own tokenizer, a 64-token limit and batch padding. Longer inputs can lose information at the end.
+For each notebook, a stratified 10% portion of the official training set (10,003 rows) is reserved for validation using random state 42. This results in 9,002 training samples and 1,001 validation samples. The official test set contains 3,080 samples, with exactly 40 examples for each intent class.
 
-The classifier always chooses an in-domain intent. It cannot establish whether a transaction actually occurred. Only use anonymized sample text for demonstrations.
+During preprocessing, consecutive whitespace characters are normalized without removing stopwords. The baseline model extracts 20,000 unigram and bigram features using training data exclusively. Each transformer model uses its own tokenizer, a maximum sequence length of 64 tokens, and batch padding. Consequently, information at the end of longer inputs may be truncated.
+
+The classifier is designed to assign every input to one of the 77 predefined banking intents. It does not verify whether a banking transaction has actually taken place. For demonstrations, only anonymized sample text should be used.
